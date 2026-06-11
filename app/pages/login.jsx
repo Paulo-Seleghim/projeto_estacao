@@ -1,21 +1,42 @@
-import { useState } from "react";
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Image } from "react-native";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  Image,
+} from "react-native";
 
 export default function Login({ navigation }) {
-  const [usuario, setUsuario] = useState('')
-  const [senha, setSenha] = useState('')
+  const [usuario, setUsuario] = useState("");
+  const [senha, setSenha] = useState("");
 
   return (
-    <View>
-      <Text> Estação Meteorológica </Text>
+    <View style={styles.container}>
+      <Image
+        source={require("../../assets/logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
+      />
+
+      <Text style={styles.titulo}>🌦️ Estação Meteorológica</Text>
+
+      <Text style={styles.subtitulo}>
+        Monitoramento climático em tempo real
+      </Text>
 
       <TextInput
+        style={styles.input}
         placeholder="E-mail"
+        keyboardType="email-address"
+        autoCapitalize="none"
         value={usuario}
         onChangeText={setUsuario}
       />
 
       <TextInput
+        style={styles.input}
         placeholder="Senha"
         secureTextEntry
         value={senha}
@@ -23,18 +44,82 @@ export default function Login({ navigation }) {
       />
 
       <TouchableOpacity
-        onPress={() => navigation.replace('Inicio')}
+        style={styles.botao}
+        onPress={() => navigation.replace("Início")}
       >
-        <Text>Login</Text>
+        <Text style={styles.textoBotao}>Entrar</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => navigation.navigate('Registro')}>
-        <Text>Criar conta</Text>
+      <TouchableOpacity
+        onPress={() => navigation.navigate("Registro")}
+      >
+        <Text style={styles.link}>Criar conta</Text>
       </TouchableOpacity>
     </View>
-  )
+  );
 }
 
-const estilos = StyleSheet.create({
- 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F4F8FC",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 25,
+  },
+
+  logo: {
+    width: 180,
+    height: 180,
+    marginBottom: 20,
+  },
+
+  titulo: {
+    fontSize: 30,
+    fontWeight: "bold",
+    color: "#0F4C81",
+    marginBottom: 10,
+    textAlign: "center",
+  },
+
+  subtitulo: {
+    fontSize: 15,
+    color: "#666",
+    marginBottom: 35,
+    textAlign: "center",
+  },
+
+  input: {
+    width: "100%",
+    height: 55,
+    backgroundColor: "#FFF",
+    borderWidth: 1,
+    borderColor: "#D9E2EC",
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    marginBottom: 15,
+    fontSize: 16,
+  },
+
+  botao: {
+    width: "100%",
+    height: 55,
+    backgroundColor: "#1976D2",
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  textoBotao: {
+    color: "#FFF",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+
+  link: {
+    marginTop: 20,
+    color: "#1976D2",
+    fontWeight: "600",
+    fontSize: 16,
+  },
 });
